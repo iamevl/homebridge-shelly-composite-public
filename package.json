@@ -1,6 +1,6 @@
 {
   "name": "homebridge-shelly-composite",
-  "version": "0.2.0-rc.2",
+  "version": "0.2.0",
   "description": "Combine multiple Shelly devices into logical Homebridge accessories",
   "main": "src/index.js",
   "directories": {
@@ -13,7 +13,8 @@
   "keywords": [
     "homebridge-plugin",
     "shelly",
-    "homekit"
+    "homekit",
+    "supports-hap"
   ],
   "author": "iamevl",
   "license": "MIT",
@@ -28,5 +29,13 @@
     "config.schema.json",
     "examples/",
     "docs/"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamevl/homebridge-shelly-composite-public.git"
+  },
+  "homepage": "https://github.com/iamevl/homebridge-shelly-composite-public#readme",
+  "bugs": {
+    "url": "https://github.com/iamevl/homebridge-shelly-composite-public/issues"
+  }
 }
