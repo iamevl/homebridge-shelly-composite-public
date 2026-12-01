@@ -1,0 +1,178 @@
+{
+    "pluginAlias": "ShellyComposite",
+    "pluginType": "platform",
+    "singular": true,
+    "headerDisplay": "Combine multiple Shelly devices into logical HomeKit accessories.",
+    "footerDisplay": "Relay control is disabled by default. Enable only after verifying device identity. Passwords are stored in Homebridge configuration.",
+    "schema": {
+        "type": "object",
+        "properties": {
+            "name": {
+                "title": "Platform Name",
+                "type": "string",
+                "default": "Shelly Composite",
+                "required": true
+            },
+            "groups": {
+                "title": "Composite Accessories",
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "title": "Unique Group ID",
+                            "type": "string",
+                            "required": true
+                        },
+                        "name": {
+                            "title": "Accessory Name",
+                            "type": "string",
+                            "required": true
+                        },
+                        "devices": {
+                            "title": "Shelly Devices",
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "title": "Unique Device ID",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    "name": {
+                                        "title": "Switch Name",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    "host": {
+                                        "title": "IPv4 Address",
+                                        "type": "string",
+                                        "required": true
+                                    },
+                                    "switchId": {
+                                        "title": "Relay Channel",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "default": 0
+                                    },
+                                    "expectedDeviceId": {
+                                        "title": "Expected Shelly Device ID",
+                                        "type": "string",
+                                        "description": "Hardware identity returned by Shelly.GetDeviceInfo. Required when relay control is enabled."
+                                    },
+                                    "allowWrites": {
+                                        "title": "Enable Relay Control",
+                                        "type": "boolean",
+                                        "default": false,
+                                        "description": "Allow physical relay switching. Disabled by default. Requires a verified expected Shelly device ID."
+                                    },
+                                    "powerMonitoring": {
+                                        "title": "Enable Power Monitoring",
+                                        "type": "boolean",
+                                        "default": false,
+                                        "description": "Expose electrical measurements for supported Shelly power-monitoring devices, such as the Shelly 1PM Gen4. Does not enable relay control."
+                                    },
+                                    "password": {
+                                        "title": "Shelly Password",
+                                        "type": "string",
+                                        "format": "password",
+                                        "minLength": 1,
+                                        "description": "Optional password for Shelly digest authentication. Leave unconfigured if device authentication is disabled. The Shelly username is admin. Protect Homebridge configuration and backups."
+                                    },
+                                    "powerRecovery": {
+                                        "title": "Power Recovery Behaviour",
+                                        "type": "string",
+                                        "enum": [
+                                            "off",
+                                            "on",
+                                            "restore"
+                                        ],
+                                        "default": "off",
+                                        "description": "Expected hardware power-on state. Configure on the Shelly itself. Sequenced trigger must be off. ON and restore are only for suitable appliances; the plugin never automatically starts a sequence."
+                                    }
+                                }
+                            }
+                        },
+                        "mode": {
+                            "title": "Accessory Operating Mode",
+                            "type": "string",
+                            "enum": [
+                                "independent",
+                                "sequenced"
+                            ],
+                            "default": "independent"
+                        },
+                        "sequence": {
+                            "title": "Sequenced Appliance Settings",
+                            "type": "object",
+                            "properties": {
+                                "powerDeviceId": {
+                                    "title": "Main Power Device ID",
+                                    "type": "string"
+                                },
+                                "triggerDeviceId": {
+                                    "title": "Start Trigger Device ID",
+                                    "type": "string"
+                                },
+                                "startupDelayMs": {
+                                    "title": "Startup Delay (ms)",
+                                    "type": "integer",
+                                    "default": 2000,
+                                    "minimum": 0,
+                                    "maximum": 60000
+                                },
+                                "triggerPulseMs": {
+                                    "title": "Trigger Pulse (ms)",
+                                    "type": "integer",
+                                    "default": 500,
+                                    "minimum": 100,
+                                    "maximum": 5000
+                                },
+                                "startupTimeoutMs": {
+                                    "title": "Startup Timeout (ms)",
+                                    "type": "integer",
+                                    "default": 30000,
+                                    "minimum": 1000,
+                                    "maximum": 300000
+                                },
+                                "shutdownTimeoutMs": {
+                                    "title": "Shutdown Timeout (ms)",
+                                    "type": "integer",
+                                    "default": 30000,
+                                    "minimum": 1000,
+                                    "maximum": 300000
+                                },
+                                "confirmationSamples": {
+                                    "title": "Confirmation Samples",
+                                    "type": "integer",
+                                    "default": 2,
+                                    "minimum": 2,
+                                    "maximum": 10
+                                },
+                                "idlePowerThresholdW": {
+                                    "title": "Idle Threshold (W)",
+                                    "type": "number",
+                                    "default": 10,
+                                    "minimum": 0
+                                },
+                                "activePowerThresholdW": {
+                                    "title": "Active Threshold (W)",
+                                    "type": "number",
+                                    "default": 100,
+                                    "minimum": 1
+                                },
+                                "allowShutdown": {
+                                    "title": "Authorise Mains Shutdown",
+                                    "type": "boolean",
+                                    "default": false,
+                                    "description": "Enable only after confirming safe appliance shutdown."
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

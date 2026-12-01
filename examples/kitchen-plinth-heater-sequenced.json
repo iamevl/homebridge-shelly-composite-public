@@ -1,0 +1,44 @@
+{
+  "platform": "ShellyComposite",
+  "name": "Shelly Composite",
+  "groups": [
+    {
+      "id": "kitchen-plinth-heater",
+      "name": "Kitchen Plinth Heater",
+      "mode": "sequenced",
+      "sequence": {
+        "powerDeviceId": "main-power",
+        "triggerDeviceId": "heat",
+        "startupDelayMs": 2000,
+        "triggerPulseMs": 500,
+        "startupTimeoutMs": 30000,
+        "confirmationSamples": 2,
+        "idlePowerThresholdW": 10,
+        "activePowerThresholdW": 100,
+        "allowShutdown": false
+      },
+      "devices": [
+        {
+          "id": "main-power",
+          "name": "Main Power",
+          "host": "192.0.2.10",
+          "switchId": 0,
+          "expectedDeviceId": "shelly1pmg4-example",
+          "powerMonitoring": true,
+          "allowWrites": false,
+          "powerRecovery": "off"
+        },
+        {
+          "id": "heat",
+          "name": "Heat",
+          "host": "192.0.2.11",
+          "switchId": 0,
+          "expectedDeviceId": "shelly1g4-example",
+          "powerMonitoring": false,
+          "allowWrites": false,
+          "powerRecovery": "off"
+        }
+      ]
+    }
+  ]
+}

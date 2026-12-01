@@ -1,0 +1,30 @@
+{
+  "platform": "ShellyComposite",
+  "name": "Shelly Composite",
+  "groups": [
+    {
+      "id": "kitchen-plinth-heater",
+      "name": "Kitchen Plinth Heater",
+      "devices": [
+        {
+          "id": "main-power",
+          "name": "Main Power",
+          "host": "192.0.2.10",
+          "switchId": 0,
+          "expectedDeviceId": "shelly1pmg4-example",
+          "allowWrites": false,
+          "powerMonitoring": true
+        },
+        {
+          "id": "heat",
+          "name": "Heat",
+          "host": "192.0.2.11",
+          "switchId": 0,
+          "expectedDeviceId": "shelly1g4-example",
+          "allowWrites": false,
+          "powerMonitoring": false
+        }
+      ]
+    }
+  ]
+}
