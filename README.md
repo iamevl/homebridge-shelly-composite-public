@@ -22,7 +22,7 @@ Combine multiple Shelly RPC relay devices into logical Apple Home accessories us
 
 ## Installation
 
-This repository currently contains a release candidate. Public npm publication is pending.
+Once published, search for `homebridge-shelly-composite` in the Homebridge UI Plugins tab and install it. Alternatively, use your Homebridge installation's supported npm installation procedure with `homebridge-shelly-composite@latest`.
 
 For local development, create an archive using `npm pack --ignore-scripts` and install it using your Homebridge installation's supported local plugin installation procedure.
 
@@ -52,7 +52,7 @@ Set the group mode to `sequenced` and specify the power and trigger device IDs i
 
 Configure startupDelayMs, triggerPulseMs, startupTimeoutMs, confirmationSamples, idlePowerThresholdW and activePowerThresholdW for the supported equipment. Both devices require explicit write permission for writable operation. Shutdown requires explicit allowShutdown permission.
 
-See [sequenced appliance design](docs/sequenced-appliance-design.md) and [power recovery](docs/power-recovery.md).
+See [sequenced appliance operation](docs/sequenced-appliance-design.md) and [power recovery](docs/power-recovery.md).
 
 ## Energy monitoring
 
